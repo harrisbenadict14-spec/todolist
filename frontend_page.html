@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced To-Do Manager - Space Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-header">
+                <span class="welcome-icon">🚀</span>
+                <h1 class="welcome-title">TASK COMMANDER</h1>
+            </div>
+            <p class="welcome-subtitle">Manage your tasks across the universe</p>
+            <button onclick="enterApp()" class="welcome-btn">LAUNCH SYSTEM</button>
+            <div class="boot-text">Ready for deployment...</div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Header Navigation -->
+        <header class="top-header">
+            <div class="header-left">
+                <span class="header-icon">🚀</span>
+                <h1 class="header-title">TASK COMMANDER</h1>
+            </div>
+            <nav class="header-nav">
+                <button onclick="showDashboard('list')" class="nav-item active" data-key="1">
+                    <span class="nav-icon">📋</span>Dashboard
+                </button>
+                <button onclick="showDashboard('search')" class="nav-item" data-key="2">
+                    <span class="nav-icon">🔍</span>Search
+                </button>
+                <button onclick="showDashboard('stats')" class="nav-item" data-key="3">
+                    <span class="nav-icon">📊</span>Analytics
+                </button>
+                <button onclick="showDashboard('add')" class="nav-item" data-key="4">
+                    <span class="nav-icon">✨</span>New Task
+                </button>
+            </nav>
+            <div class="header-info">
+                <span id="taskCount" class="info-badge">TASKS: --</span>
+                <span id="timeDisplay" class="info-badge">--:--:--</span>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-left">
+                <h2 class="hero-title">TASK MANAGEMENT</h2>
+                <p class="hero-subtitle">A human mission to manage tasks has been the subject of productivity since the dawn of time.</p>
+                <div class="hero-buttons">
+                    <button onclick="showDashboard('add')" class="btn-primary">GET STARTED</button>
+                    <button onclick="showDashboard('stats')" class="btn-secondary">VIEW STATS</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat-item">
+                        <span class="stat-label">Total Tasks</span>
+                        <span class="stat-value" id="heroTotal">0</span>
+                    </div>
+                    <div class="hero-stat-item">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-value green" id="heroDone">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-right">
+                <div class="planet-container">
+                    <div class="planet" style="background: conic-gradient(from 0deg, #ff9500, #ff6b35, #f7931e, #ff9500);">
+                        <div class="planet-shine"></div>
+                    </div>
+                    <div class="planet-orbit"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Access Cards -->
+        <section class="cards-section">
+            <div class="card-item">
+                <div class="card-icon">📑</div>
+                <h3>Dashboard</h3>
+                <p>View all your tasks</p>
+                <button onclick="showDashboard('list')" class="card-btn">Open</button>
+            </div>
+            <div class="card-item">
+                <div class="card-icon">🔎</div>
+                <h3>Search</h3>
+                <p>Find specific tasks</p>
+                <button onclick="showDashboard('search')" class="card-btn">Open</button>
+            </div>
+            <div class="card-item">
+                <div class="card-icon">📈</div>
+                <h3>Analytics</h3>
+                <p>View statistics</p>
+                <button onclick="showDashboard('stats')" class="card-btn">Open</button>
+            </div>
+        </section>
+
+        <!-- Notification -->
+        <div id="notification" class="notification-terminal hidden"></div>
+
+        <!-- Dashboard Content -->
+        <div class="content-area">
+            <!-- Add Task Dashboard -->
+            <div id="addDashboard" class="dashboard-content hidden">
+                <div class="content-panel">
+                    <h2 class="content-title">NEW TASK</h2>
+                    <div class="terminal-form">
+                        <div class="form-line">
+                            <label>TASK DESCRIPTION:</label>
+                            <input type="text" id="taskTitle" maxlength="100" placeholder="Enter task description..." class="terminal-input">
+                        </div>
+                        <div class="form-line">
+                            <label>PRIORITY:</label>
+                            <select id="taskPriority" class="terminal-select">
+                                <option value="1">█ HIGH</option>
+                                <option value="2" selected>▓ MEDIUM</option>
+                                <option value="3">░ LOW</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button onclick="addTask()" class="retro-btn success">CREATE</button>
+                            <button onclick="showDashboard('list')" class="retro-btn secondary">CANCEL</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task List Dashboard -->
+            <div id="listDashboard" class="dashboard-content">
+                <div class="content-panel">
+                    <h2 class="content-title">TASK DATABASE</h2>
+                    <div class="terminal-controls">
+                        <button onclick="loadTasks()" class="retro-btn small">↻ REFRESH</button>
+                        <button onclick="showDashboard('stats')" class="retro-btn small">📊 STATS</button>
+                    </div>
+                    <div id="taskList" class="terminal-list"></div>
+                </div>
+            </div>
+
+            <!-- Search Dashboard -->
+            <div id="searchDashboard" class="dashboard-content hidden">
+                <div class="content-panel">
+                    <h2 class="content-title">SEARCH PROTOCOL</h2>
+                    <div class="terminal-form">
+                        <div class="form-line">
+                            <label>SEARCH QUERY:</label>
+                            <input type="text" id="searchKeyword" placeholder="Enter search keyword..." class="terminal-input">
+                        </div>
+                        <div class="form-actions">
+                            <button onclick="searchTasks()" class="retro-btn info">SEARCH</button>
+                            <button onclick="showDashboard('list')" class="retro-btn secondary">BACK</button>
+                        </div>
+                    </div>
+                    <div id="searchResults" class="terminal-list"></div>
+                </div>
+            </div>
+
+            <!-- Statistics Dashboard -->
+            <div id="statsDashboard" class="dashboard-content hidden">
+                <div class="content-panel">
+                    <h2 class="content-title">SYSTEM ANALYTICS</h2>
+                    <div id="statsContent" class="stats-display"></div>
+                    <button onclick="showDashboard('list')" class="retro-btn secondary">RETURN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
